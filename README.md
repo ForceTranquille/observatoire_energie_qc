@@ -132,3 +132,4 @@ Flux de travail : on modifie et on teste le Python sur `main`, puis on fusionne 
   relançant la collecte.
 * Les pages scrapées sont des instantanés : leurs événements ne sont pas strictement
   idempotents d'une exécution à l'autre.
+
