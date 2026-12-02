@@ -1,12 +1,9 @@
-# Observatoire Énergétique QC (`observatoire_energie_qc`) — Branche `feat/powerbi`
+# Observatoire Énergétique QC (`observatoire_energie_qc`)
 
 Pipeline de données bout-en-bout : acquisition multi-source, validation et idempotence,
 diffusion événementielle (**Apache Kafka** en mode **KRaft**), double persistance
 (**MongoDB** / **PostgreSQL**), analyse comparative **Montréal vs Lanaudière** et
 visualisation (**Power BI**).
-
-> **Cette branche = `main` + le tableau de bord Power BI.** Le code Python est identique à `main` ; seul le dossier
-> `powerbi/` et ce README sont propres à la branche. Pour le pipeline seul, voir la branche `main`.
 
 Réalisé dans le cadre du cours **420-C71-BB** (AEC *Spécialiste en solutions d'intelligence
 artificielle*, Collège de Bois-de-Boulogne, Automne 2026), supervisé par **Hafed Benteftifa**.
@@ -49,6 +46,8 @@ sujet Kafka -> consommateur
                     |-> exports CSV -> analyse et graphiques
 ```
 
+![Workflow de collecte : robots.txt, collecteurs Python, événement SHA-256, Kafka, MongoDB et PostgreSQL, puis analyse pandas](docs/workflow.png)
+
 Le workflow détaillé, avec sa notation, est dans [`docs/workflow.md`](docs/workflow.md). Les règles d'éthique de collecte (`robots.txt`, pauses de 13/15/18 s) sont dans [`docs/ethique_scraping.md`](docs/ethique_scraping.md).
 
 ---
@@ -69,6 +68,13 @@ pytest                              # tests (aucun accès réseau requis)
 
 `tp_collecte_hydroquebec.py --sans-pause` saute les pauses de 13/15/18 s : à réserver au
 développement.
+
+Les figures produites par `mod_analyse.py` (calculées ici sur les jeux d'exemple, voir *Limites connues*) :
+
+<p>
+  <img src="donnees/sortie/figures/demande_par_region.png" width="49%" alt="Demande électrique moyenne par région : Montréal autour de 15 500 MW, Lanaudière autour de 3 100 MW">
+  <img src="donnees/sortie/figures/clients_par_panne.png" width="49%" alt="Clients touchés par panne : environ 420 pour HQ-901, environ 85 pour HQ-902">
+</p>
 
 ---
 
@@ -133,13 +139,9 @@ KPI régionaux. Pour les afficher, ajouter ces deux CSV comme sources dans Power
 
 ## Stratégie de branches
 
-Le dépôt n'a que **deux branches** :
-
-* **`main` :** tout le code Python (collecte, Kafka KRaft, MongoDB, PostgreSQL, analyse), les tests et la documentation.
-* **`feat/powerbi` :** `main` plus le tableau de bord **Power BI** (`powerbi/observatoire_energie_qc.pbix`).
-
-Flux de travail : on modifie et on teste le Python sur `main`, puis on fusionne `main` dans `feat/powerbi`
-(`git checkout feat/powerbi` puis `git merge main`) pour que le tableau de bord suive le code.
+Tout vit sur **`main`** : le code Python, les tests, la documentation et le tableau de bord Power BI
+(`powerbi/observatoire_energie_qc.pbix`). Le travail se fait sur une branche courte, fusionnée dans `main`
+par pull request.
 
 ---
 
